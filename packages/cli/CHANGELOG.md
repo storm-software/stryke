@@ -2,6 +2,16 @@
 
 # Changelog for Stryke - CLI
 
+## [0.13.92](https://github.com/storm-software/stryke/releases/tag/cli%400.13.92) (12/09/2026)
+
+### Updated Dependencies
+
+- Updated **convert** to **v0.7.49**
+- Updated **env** to **v0.20.137**
+- Updated **string-format** to **v0.17.60**
+- Updated **type-checks** to **v0.6.51**
+- Updated **types** to **v0.12.46**
+
 ## [0.13.91](https://github.com/storm-software/stryke/releases/tag/cli%400.13.91) (10/29/2026)
 
 ### Updated Dependencies

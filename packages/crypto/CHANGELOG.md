@@ -2,6 +2,14 @@
 
 # Changelog for Stryke - Crypto
 
+## [0.6.66](https://github.com/storm-software/stryke/releases/tag/crypto%400.6.66) (12/09/2026)
+
+### Updated Dependencies
+
+- Updated **convert** to **v0.7.49**
+- Updated **json** to **v0.15.42**
+- Updated **type-checks** to **v0.6.51**
+
 ## [0.6.65](https://github.com/storm-software/stryke/releases/tag/crypto%400.6.65) (10/29/2026)
 
 ### Updated Dependencies

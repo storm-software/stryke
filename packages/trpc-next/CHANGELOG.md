@@ -2,6 +2,18 @@
 
 # Changelog for Stryke - TRPC Next
 
+## [0.5.139](https://github.com/storm-software/stryke/releases/tag/trpc-next%400.5.139) (12/09/2026)
+
+### Updated Dependencies
+
+- Updated **env** to **v0.20.137**
+- Updated **fs** to **v0.33.120**
+- Updated **path** to **v0.29.45**
+- Updated **string-format** to **v0.17.60**
+- Updated **type-checks** to **v0.6.51**
+- Updated **types** to **v0.12.46**
+- Updated **url** to **v0.4.70**
+
 ## [0.5.138](https://github.com/storm-software/stryke/releases/tag/trpc-next%400.5.138) (10/29/2026)
 
 ### Updated Dependencies

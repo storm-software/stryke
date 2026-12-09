@@ -2,6 +2,12 @@
 
 # Changelog for Stryke - Date
 
+## [0.0.30](https://github.com/storm-software/stryke/releases/tag/date%400.0.30) (12/09/2026)
+
+### Features
+
+- **date:** Added the `since` function to the package ([f17d641a](https://github.com/storm-software/stryke/commit/f17d641a))
+
 ## [0.0.27](https://github.com/storm-software/stryke/releases/tag/date%400.0.27) (09/17/2026)
 
 ### Miscellaneous

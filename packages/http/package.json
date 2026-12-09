@@ -1,6 +1,6 @@
 {
   "name": "@stryke/http",
-  "version": "0.12.109",
+  "version": "0.12.110",
   "private": false,
   "description": "A package containing HTTP communication utilities used by Storm Software.",
   "repository": {

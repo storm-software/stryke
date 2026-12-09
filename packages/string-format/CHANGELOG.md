@@ -2,6 +2,14 @@
 
 # Changelog for Stryke - String Format
 
+## [0.17.60](https://github.com/storm-software/stryke/releases/tag/string-format%400.17.60) (12/09/2026)
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.10.58**
+- Updated **path** to **v0.29.45**
+- Updated **types** to **v0.12.46**
+
 ## [0.17.59](https://github.com/storm-software/stryke/releases/tag/string-format%400.17.59) (10/29/2026)
 
 ### Updated Dependencies

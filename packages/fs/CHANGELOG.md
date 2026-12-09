@@ -2,6 +2,18 @@
 
 # Changelog for Stryke - Fs
 
+## [0.33.120](https://github.com/storm-software/stryke/releases/tag/fs%400.33.120) (12/09/2026)
+
+### Updated Dependencies
+
+- Updated **convert** to **v0.7.49**
+- Updated **helpers** to **v0.10.58**
+- Updated **json** to **v0.15.42**
+- Updated **path** to **v0.29.45**
+- Updated **string-format** to **v0.17.60**
+- Updated **type-checks** to **v0.6.51**
+- Updated **types** to **v0.12.46**
+
 ## [0.33.119](https://github.com/storm-software/stryke/releases/tag/fs%400.33.119) (10/29/2026)
 
 ### Bug Fixes

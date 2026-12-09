@@ -2,6 +2,12 @@
 
 # Changelog for Stryke - Type Checks
 
+## [0.6.51](https://github.com/storm-software/stryke/releases/tag/type-checks%400.6.51) (12/09/2026)
+
+### Updated Dependencies
+
+- Updated **types** to **v0.12.46**
+
 ## [0.6.50](https://github.com/storm-software/stryke/releases/tag/type-checks%400.6.50) (10/29/2026)
 
 ### Updated Dependencies
