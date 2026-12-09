@@ -1,1 +1,27 @@
-/nix/store/r21319xylks0m3ag7xmcfn172nn4js53-mcp.json
+{
+  "mcpServers": {
+    "devenv": {
+      "args": [
+        "mcp"
+      ],
+      "command": "devenv",
+      "env": {
+        "DEVENV_ROOT": "/home/development/repos/stryke"
+      },
+      "type": "stdio"
+    },
+    "graphify": {
+      "args": [
+        "run",
+        "--with",
+        "graphifyy",
+        "python",
+        "-m",
+        "graphify.serve",
+        "/home/development/repos/stryke/graphify-out/graph.json"
+      ],
+      "command": "uv",
+      "type": "stdio"
+    }
+  }
+}

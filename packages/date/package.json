@@ -18,6 +18,10 @@
       "import": "./dist/format.mjs",
       "require": "./dist/format.cjs"
     },
+    "./since": {
+      "import": "./dist/since.mjs",
+      "require": "./dist/since.cjs"
+    },
     "./validate": {
       "import": "./dist/validate.mjs",
       "require": "./dist/validate.cjs"

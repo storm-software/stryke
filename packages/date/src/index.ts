@@ -26,4 +26,5 @@
  */
 
 export * from "./format";
+export * from "./since";
 export * from "./validate";
