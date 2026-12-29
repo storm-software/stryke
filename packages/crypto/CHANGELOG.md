@@ -2,6 +2,18 @@
 
 # Changelog for Stryke - Crypto
 
+## [0.6.67](https://github.com/storm-software/stryke/releases/tag/crypto%400.6.67) (12/29/2026)
+
+### Miscellaneous
+
+- **monorepo:** Update Nx packages to v24.2.1 and workspace dependencies ([55b3a0d7](https://github.com/storm-software/stryke/commit/55b3a0d7))
+
+### Updated Dependencies
+
+- Updated **convert** to **v0.7.50**
+- Updated **json** to **v0.15.43**
+- Updated **type-checks** to **v0.6.52**
+
 ## [0.6.66](https://github.com/storm-software/stryke/releases/tag/crypto%400.6.66) (12/09/2026)
 
 ### Updated Dependencies

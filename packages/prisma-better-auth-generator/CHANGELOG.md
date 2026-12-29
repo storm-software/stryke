@@ -2,6 +2,19 @@
 
 # Changelog for Stryke - Prisma Better Auth Generator
 
+## [0.14.138](https://github.com/storm-software/stryke/releases/tag/prisma-better-auth-generator%400.14.138) (12/29/2026)
+
+### Miscellaneous
+
+- **monorepo:** Update Nx packages to v24.2.1 and workspace dependencies ([55b3a0d7](https://github.com/storm-software/stryke/commit/55b3a0d7))
+
+### Updated Dependencies
+
+- Updated **env** to **v0.20.138**
+- Updated **fs** to **v0.33.121**
+- Updated **path** to **v0.29.46**
+- Updated **string-format** to **v0.17.61**
+
 ## [0.14.137](https://github.com/storm-software/stryke/releases/tag/prisma-better-auth-generator%400.14.137) (12/09/2026)
 
 ### Updated Dependencies

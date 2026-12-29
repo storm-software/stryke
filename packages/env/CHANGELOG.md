@@ -2,6 +2,19 @@
 
 # Changelog for Stryke - Env
 
+## [0.20.138](https://github.com/storm-software/stryke/releases/tag/env%400.20.138) (12/29/2026)
+
+### Miscellaneous
+
+- **monorepo:** Update Nx packages to v24.2.1 and workspace dependencies ([55b3a0d7](https://github.com/storm-software/stryke/commit/55b3a0d7))
+
+### Updated Dependencies
+
+- Updated **convert** to **v0.7.50**
+- Updated **fs** to **v0.33.121**
+- Updated **path** to **v0.29.46**
+- Updated **string-format** to **v0.17.61**
+
 ## [0.20.137](https://github.com/storm-software/stryke/releases/tag/env%400.20.137) (12/09/2026)
 
 ### Updated Dependencies

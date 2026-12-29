@@ -2,6 +2,17 @@
 
 # Changelog for Stryke - Cookie
 
+## [0.1.110](https://github.com/storm-software/stryke/releases/tag/cookie%400.1.110) (12/29/2026)
+
+### Miscellaneous
+
+- **monorepo:** Update Nx packages to v24.2.1 and workspace dependencies ([55b3a0d7](https://github.com/storm-software/stryke/commit/55b3a0d7))
+
+### Updated Dependencies
+
+- Updated **convert** to **v0.7.50**
+- Updated **type-checks** to **v0.6.52**
+
 ## [0.1.109](https://github.com/storm-software/stryke/releases/tag/cookie%400.1.109) (12/09/2026)
 
 ### Updated Dependencies

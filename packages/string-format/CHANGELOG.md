@@ -2,6 +2,18 @@
 
 # Changelog for Stryke - String Format
 
+## [0.17.61](https://github.com/storm-software/stryke/releases/tag/string-format%400.17.61) (12/29/2026)
+
+### Miscellaneous
+
+- **monorepo:** Update Nx packages to v24.2.1 and workspace dependencies ([55b3a0d7](https://github.com/storm-software/stryke/commit/55b3a0d7))
+
+### Updated Dependencies
+
+- Updated **helpers** to **v0.10.59**
+- Updated **path** to **v0.29.46**
+- Updated **types** to **v0.12.47**
+
 ## [0.17.60](https://github.com/storm-software/stryke/releases/tag/string-format%400.17.60) (12/09/2026)
 
 ### Updated Dependencies

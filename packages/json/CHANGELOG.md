@@ -2,6 +2,17 @@
 
 # Changelog for Stryke - JSON
 
+## [0.15.43](https://github.com/storm-software/stryke/releases/tag/json%400.15.43) (12/29/2026)
+
+### Miscellaneous
+
+- **monorepo:** Update Nx packages to v24.2.1 and workspace dependencies ([55b3a0d7](https://github.com/storm-software/stryke/commit/55b3a0d7))
+
+### Updated Dependencies
+
+- Updated **type-checks** to **v0.6.52**
+- Updated **types** to **v0.12.47**
+
 ## [0.15.42](https://github.com/storm-software/stryke/releases/tag/json%400.15.42) (12/09/2026)
 
 ### Updated Dependencies

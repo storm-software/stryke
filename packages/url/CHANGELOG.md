@@ -2,6 +2,19 @@
 
 # Changelog for Stryke - URL
 
+## [0.4.71](https://github.com/storm-software/stryke/releases/tag/url%400.4.71) (12/29/2026)
+
+### Miscellaneous
+
+- **monorepo:** Update Nx packages to v24.2.1 and workspace dependencies ([55b3a0d7](https://github.com/storm-software/stryke/commit/55b3a0d7))
+
+### Updated Dependencies
+
+- Updated **fs** to **v0.33.121**
+- Updated **json** to **v0.15.43**
+- Updated **path** to **v0.29.46**
+- Updated **type-checks** to **v0.6.52**
+
 ## [0.4.70](https://github.com/storm-software/stryke/releases/tag/url%400.4.70) (12/09/2026)
 
 ### Updated Dependencies

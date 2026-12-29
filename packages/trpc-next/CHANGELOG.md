@@ -2,6 +2,22 @@
 
 # Changelog for Stryke - TRPC Next
 
+## [0.5.140](https://github.com/storm-software/stryke/releases/tag/trpc-next%400.5.140) (12/29/2026)
+
+### Miscellaneous
+
+- **monorepo:** Update Nx packages to v24.2.1 and workspace dependencies ([55b3a0d7](https://github.com/storm-software/stryke/commit/55b3a0d7))
+
+### Updated Dependencies
+
+- Updated **env** to **v0.20.138**
+- Updated **fs** to **v0.33.121**
+- Updated **path** to **v0.29.46**
+- Updated **string-format** to **v0.17.61**
+- Updated **type-checks** to **v0.6.52**
+- Updated **types** to **v0.12.47**
+- Updated **url** to **v0.4.71**
+
 ## [0.5.139](https://github.com/storm-software/stryke/releases/tag/trpc-next%400.5.139) (12/09/2026)
 
 ### Updated Dependencies

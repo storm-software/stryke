@@ -2,6 +2,12 @@
 
 # Changelog for Stryke - Open Browser
 
+## [0.2.108](https://github.com/storm-software/stryke/releases/tag/open-browser%400.2.108) (12/29/2026)
+
+### Miscellaneous
+
+- **monorepo:** Update Nx packages to v24.2.1 and workspace dependencies ([55b3a0d7](https://github.com/storm-software/stryke/commit/55b3a0d7))
+
 ## [0.2.106](https://github.com/storm-software/stryke/releases/tag/open-browser%400.2.106) (10/29/2026)
 
 ### Bug Fixes

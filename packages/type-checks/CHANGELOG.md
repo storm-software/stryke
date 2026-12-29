@@ -2,6 +2,16 @@
 
 # Changelog for Stryke - Type Checks
 
+## [0.6.52](https://github.com/storm-software/stryke/releases/tag/type-checks%400.6.52) (12/29/2026)
+
+### Miscellaneous
+
+- **monorepo:** Update Nx packages to v24.2.1 and workspace dependencies ([55b3a0d7](https://github.com/storm-software/stryke/commit/55b3a0d7))
+
+### Updated Dependencies
+
+- Updated **types** to **v0.12.47**
+
 ## [0.6.51](https://github.com/storm-software/stryke/releases/tag/type-checks%400.6.51) (12/09/2026)
 
 ### Updated Dependencies

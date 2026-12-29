@@ -2,6 +2,18 @@
 
 # Changelog for Stryke - Helpers
 
+## [0.10.59](https://github.com/storm-software/stryke/releases/tag/helpers%400.10.59) (12/29/2026)
+
+### Miscellaneous
+
+- **monorepo:** Update Nx packages to v24.2.1 and workspace dependencies ([55b3a0d7](https://github.com/storm-software/stryke/commit/55b3a0d7))
+
+### Updated Dependencies
+
+- Updated **convert** to **v0.7.50**
+- Updated **type-checks** to **v0.6.52**
+- Updated **types** to **v0.12.47**
+
 ## [0.10.58](https://github.com/storm-software/stryke/releases/tag/helpers%400.10.58) (12/09/2026)
 
 ### Updated Dependencies

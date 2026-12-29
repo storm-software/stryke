@@ -2,6 +2,27 @@
 
 # Changelog for Stryke - Resolve
 
+## [0.0.36](https://github.com/storm-software/stryke/releases/tag/resolve%400.0.36) (12/29/2026)
+
+### Miscellaneous
+
+- **monorepo:** Update Nx packages to v24.2.1 and workspace dependencies ([55b3a0d7](https://github.com/storm-software/stryke/commit/55b3a0d7))
+
+### Bug Fixes
+
+- **resolve:** Clean up esbuild parameters ([01d31efb](https://github.com/storm-software/stryke/commit/01d31efb))
+
+### Updated Dependencies
+
+- Updated **convert** to **v0.7.50**
+- Updated **fs** to **v0.33.121**
+- Updated **helpers** to **v0.10.59**
+- Updated **http** to **v0.12.111**
+- Updated **path** to **v0.29.46**
+- Updated **type-checks** to **v0.6.52**
+- Updated **types** to **v0.12.47**
+- Updated **url** to **v0.4.71**
+
 ## [0.0.35](https://github.com/storm-software/stryke/releases/tag/resolve%400.0.35) (12/09/2026)
 
 ### Updated Dependencies

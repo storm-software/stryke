@@ -2,6 +2,12 @@
 
 # Changelog for Stryke - Date
 
+## [0.0.31](https://github.com/storm-software/stryke/releases/tag/date%400.0.31) (12/29/2026)
+
+### Miscellaneous
+
+- **monorepo:** Update Nx packages to v24.2.1 and workspace dependencies ([55b3a0d7](https://github.com/storm-software/stryke/commit/55b3a0d7))
+
 ## [0.0.30](https://github.com/storm-software/stryke/releases/tag/date%400.0.30) (12/09/2026)
 
 ### Features

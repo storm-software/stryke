@@ -2,6 +2,12 @@
 
 # Changelog for Stryke - Types
 
+## [0.12.47](https://github.com/storm-software/stryke/releases/tag/types%400.12.47) (12/29/2026)
+
+### Miscellaneous
+
+- **monorepo:** Update Nx packages to v24.2.1 and workspace dependencies ([55b3a0d7](https://github.com/storm-software/stryke/commit/55b3a0d7))
+
 ## [0.12.45](https://github.com/storm-software/stryke/releases/tag/types%400.12.45) (10/29/2026)
 
 ### Bug Fixes

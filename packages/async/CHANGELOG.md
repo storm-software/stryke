@@ -2,6 +2,12 @@
 
 # Changelog for Stryke - Async
 
+## [0.1.47](https://github.com/storm-software/stryke/releases/tag/async%400.1.47) (12/29/2026)
+
+### Miscellaneous
+
+- **monorepo:** Update Nx packages to v24.2.1 and workspace dependencies ([55b3a0d7](https://github.com/storm-software/stryke/commit/55b3a0d7))
+
 ## [0.1.43](https://github.com/storm-software/stryke/releases/tag/async%400.1.43) (09/17/2026)
 
 ### Miscellaneous
