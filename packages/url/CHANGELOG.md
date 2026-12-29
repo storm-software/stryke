@@ -2,6 +2,15 @@
 
 # Changelog for Stryke - URL
 
+## [0.4.72](https://github.com/storm-software/stryke/releases/tag/url%400.4.72) (12/29/2026)
+
+### Updated Dependencies
+
+- Updated **fs** to **v0.33.122**
+- Updated **json** to **v0.15.44**
+- Updated **path** to **v0.29.47**
+- Updated **type-checks** to **v0.6.53**
+
 ## [0.4.71](https://github.com/storm-software/stryke/releases/tag/url%400.4.71) (12/29/2026)
 
 ### Miscellaneous

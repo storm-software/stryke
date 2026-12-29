@@ -2,6 +2,15 @@
 
 # Changelog for Stryke - Prisma Better Auth Generator
 
+## [0.14.139](https://github.com/storm-software/stryke/releases/tag/prisma-better-auth-generator%400.14.139) (12/29/2026)
+
+### Updated Dependencies
+
+- Updated **env** to **v0.20.139**
+- Updated **fs** to **v0.33.122**
+- Updated **path** to **v0.29.47**
+- Updated **string-format** to **v0.17.62**
+
 ## [0.14.138](https://github.com/storm-software/stryke/releases/tag/prisma-better-auth-generator%400.14.138) (12/29/2026)
 
 ### Miscellaneous

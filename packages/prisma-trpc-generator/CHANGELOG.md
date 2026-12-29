@@ -2,6 +2,17 @@
 
 # Changelog for Stryke - Prisma TRPC Generator
 
+## [0.13.139](https://github.com/storm-software/stryke/releases/tag/prisma-trpc-generator%400.13.139) (12/29/2026)
+
+### Updated Dependencies
+
+- Updated **env** to **v0.20.139**
+- Updated **fs** to **v0.33.122**
+- Updated **path** to **v0.29.47**
+- Updated **string-format** to **v0.17.62**
+- Updated **trpc-next** to **v0.5.141**
+- Updated **types** to **v0.12.48**
+
 ## [0.13.138](https://github.com/storm-software/stryke/releases/tag/prisma-trpc-generator%400.13.138) (12/29/2026)
 
 ### Miscellaneous

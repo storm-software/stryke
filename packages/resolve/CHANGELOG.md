@@ -2,6 +2,23 @@
 
 # Changelog for Stryke - Resolve
 
+## [0.0.37](https://github.com/storm-software/stryke/releases/tag/resolve%400.0.37) (12/29/2026)
+
+### Bug Fixes
+
+- **resolve:** Resolve issue reading remote files ([aa648344](https://github.com/storm-software/stryke/commit/aa648344))
+
+### Updated Dependencies
+
+- Updated **convert** to **v0.7.51**
+- Updated **fs** to **v0.33.122**
+- Updated **helpers** to **v0.10.60**
+- Updated **http** to **v0.12.112**
+- Updated **path** to **v0.29.47**
+- Updated **type-checks** to **v0.6.53**
+- Updated **types** to **v0.12.48**
+- Updated **url** to **v0.4.72**
+
 ## [0.0.36](https://github.com/storm-software/stryke/releases/tag/resolve%400.0.36) (12/29/2026)
 
 ### Miscellaneous

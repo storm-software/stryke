@@ -2,6 +2,12 @@
 
 # Changelog for Stryke - Unique ID
 
+## [0.3.133](https://github.com/storm-software/stryke/releases/tag/unique-id%400.3.133) (12/29/2026)
+
+### Updated Dependencies
+
+- Updated **hash** to **v0.13.75**
+
 ## [0.3.132](https://github.com/storm-software/stryke/releases/tag/unique-id%400.3.132) (12/29/2026)
 
 ### Miscellaneous

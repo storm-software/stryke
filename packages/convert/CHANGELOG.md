@@ -2,6 +2,17 @@
 
 # Changelog for Stryke - Convert
 
+## [0.7.51](https://github.com/storm-software/stryke/releases/tag/convert%400.7.51) (12/29/2026)
+
+### Bug Fixes
+
+- **resolve:** Resolve issue reading remote files ([aa648344](https://github.com/storm-software/stryke/commit/aa648344))
+
+### Updated Dependencies
+
+- Updated **type-checks** to **v0.6.53**
+- Updated **types** to **v0.12.48**
+
 ## [0.7.50](https://github.com/storm-software/stryke/releases/tag/convert%400.7.50) (12/29/2026)
 
 ### Miscellaneous

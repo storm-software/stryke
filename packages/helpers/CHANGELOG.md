@@ -2,6 +2,14 @@
 
 # Changelog for Stryke - Helpers
 
+## [0.10.60](https://github.com/storm-software/stryke/releases/tag/helpers%400.10.60) (12/29/2026)
+
+### Updated Dependencies
+
+- Updated **convert** to **v0.7.51**
+- Updated **type-checks** to **v0.6.53**
+- Updated **types** to **v0.12.48**
+
 ## [0.10.59](https://github.com/storm-software/stryke/releases/tag/helpers%400.10.59) (12/29/2026)
 
 ### Miscellaneous

@@ -2,6 +2,22 @@
 
 # Changelog for Stryke - Fs
 
+## [0.33.122](https://github.com/storm-software/stryke/releases/tag/fs%400.33.122) (12/29/2026)
+
+### Bug Fixes
+
+- **resolve:** Resolve issue reading remote files ([aa648344](https://github.com/storm-software/stryke/commit/aa648344))
+
+### Updated Dependencies
+
+- Updated **convert** to **v0.7.51**
+- Updated **helpers** to **v0.10.60**
+- Updated **json** to **v0.15.44**
+- Updated **path** to **v0.29.47**
+- Updated **string-format** to **v0.17.62**
+- Updated **type-checks** to **v0.6.53**
+- Updated **types** to **v0.12.48**
+
 ## [0.33.121](https://github.com/storm-software/stryke/releases/tag/fs%400.33.121) (12/29/2026)
 
 ### Miscellaneous

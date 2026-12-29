@@ -2,6 +2,14 @@
 
 # Changelog for Stryke - Hash
 
+## [0.13.75](https://github.com/storm-software/stryke/releases/tag/hash%400.13.75) (12/29/2026)
+
+### Updated Dependencies
+
+- Updated **fs** to **v0.33.122**
+- Updated **json** to **v0.15.44**
+- Updated **type-checks** to **v0.6.53**
+
 ## [0.13.74](https://github.com/storm-software/stryke/releases/tag/hash%400.13.74) (12/29/2026)
 
 ### Miscellaneous

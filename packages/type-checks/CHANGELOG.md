@@ -2,6 +2,16 @@
 
 # Changelog for Stryke - Type Checks
 
+## [0.6.53](https://github.com/storm-software/stryke/releases/tag/type-checks%400.6.53) (12/29/2026)
+
+### Bug Fixes
+
+- **resolve:** Resolve issue reading remote files ([aa648344](https://github.com/storm-software/stryke/commit/aa648344))
+
+### Updated Dependencies
+
+- Updated **types** to **v0.12.48**
+
 ## [0.6.52](https://github.com/storm-software/stryke/releases/tag/type-checks%400.6.52) (12/29/2026)
 
 ### Miscellaneous

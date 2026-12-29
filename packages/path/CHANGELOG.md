@@ -2,6 +2,14 @@
 
 # Changelog for Stryke - Path
 
+## [0.29.47](https://github.com/storm-software/stryke/releases/tag/path%400.29.47) (12/29/2026)
+
+### Updated Dependencies
+
+- Updated **convert** to **v0.7.51**
+- Updated **type-checks** to **v0.6.53**
+- Updated **types** to **v0.12.48**
+
 ## [0.29.46](https://github.com/storm-software/stryke/releases/tag/path%400.29.46) (12/29/2026)
 
 ### Miscellaneous

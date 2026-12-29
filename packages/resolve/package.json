@@ -1,6 +1,6 @@
 {
   "name": "@stryke/resolve",
-  "version": "0.0.36",
+  "version": "0.0.37",
   "private": false,
   "description": "A package containing logic to resolve file contents from various sources.",
   "repository": {

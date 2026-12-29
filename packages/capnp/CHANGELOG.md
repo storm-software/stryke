@@ -2,6 +2,15 @@
 
 # Changelog for Stryke - Capnp
 
+## [0.12.149](https://github.com/storm-software/stryke/releases/tag/capnp%400.12.149) (12/29/2026)
+
+### Updated Dependencies
+
+- Updated **convert** to **v0.7.51**
+- Updated **fs** to **v0.33.122**
+- Updated **path** to **v0.29.47**
+- Updated **types** to **v0.12.48**
+
 ## [0.12.148](https://github.com/storm-software/stryke/releases/tag/capnp%400.12.148) (12/29/2026)
 
 ### Miscellaneous

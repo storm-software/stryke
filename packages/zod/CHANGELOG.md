@@ -2,6 +2,13 @@
 
 # Changelog for Stryke - Zod
 
+## [0.3.66](https://github.com/storm-software/stryke/releases/tag/zod%400.3.66) (12/29/2026)
+
+### Updated Dependencies
+
+- Updated **json** to **v0.15.44**
+- Updated **type-checks** to **v0.6.53**
+
 ## [0.3.65](https://github.com/storm-software/stryke/releases/tag/zod%400.3.65) (12/29/2026)
 
 ### Miscellaneous

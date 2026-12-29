@@ -2,6 +2,15 @@
 
 # Changelog for Stryke - Hooks
 
+## [0.4.137](https://github.com/storm-software/stryke/releases/tag/hooks%400.4.137) (12/29/2026)
+
+### Updated Dependencies
+
+- Updated **async** to **v0.1.48**
+- Updated **env** to **v0.20.139**
+- Updated **type-checks** to **v0.6.53**
+- Updated **types** to **v0.12.48**
+
 ## [0.4.136](https://github.com/storm-software/stryke/releases/tag/hooks%400.4.136) (12/29/2026)
 
 ### Miscellaneous

@@ -2,6 +2,13 @@
 
 # Changelog for Stryke - Cookie
 
+## [0.1.111](https://github.com/storm-software/stryke/releases/tag/cookie%400.1.111) (12/29/2026)
+
+### Updated Dependencies
+
+- Updated **convert** to **v0.7.51**
+- Updated **type-checks** to **v0.6.53**
+
 ## [0.1.110](https://github.com/storm-software/stryke/releases/tag/cookie%400.1.110) (12/29/2026)
 
 ### Miscellaneous

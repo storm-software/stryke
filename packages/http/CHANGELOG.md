@@ -2,6 +2,13 @@
 
 # Changelog for Stryke - HTTP
 
+## [0.12.112](https://github.com/storm-software/stryke/releases/tag/http%400.12.112) (12/29/2026)
+
+### Updated Dependencies
+
+- Updated **type-checks** to **v0.6.53**
+- Updated **url** to **v0.4.72**
+
 ## [0.12.111](https://github.com/storm-software/stryke/releases/tag/http%400.12.111) (12/29/2026)
 
 ### Miscellaneous

@@ -2,6 +2,15 @@
 
 # Changelog for Stryke - Env
 
+## [0.20.139](https://github.com/storm-software/stryke/releases/tag/env%400.20.139) (12/29/2026)
+
+### Updated Dependencies
+
+- Updated **convert** to **v0.7.51**
+- Updated **fs** to **v0.33.122**
+- Updated **path** to **v0.29.47**
+- Updated **string-format** to **v0.17.62**
+
 ## [0.20.138](https://github.com/storm-software/stryke/releases/tag/env%400.20.138) (12/29/2026)
 
 ### Miscellaneous
