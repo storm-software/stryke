@@ -81,7 +81,8 @@ describe("isFileReferenceString", () => {
     );
     expect(
       isFileReferenceString("github:main:owner/repo/path/to/file.ts")
-    ).toBe(false);
+    ).toBe(true);
+    expect(isFileReferenceString("./src/index.ts#named")).toBe(true);
   });
 
   it("rejects unsupported values", () => {

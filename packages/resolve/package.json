@@ -30,6 +30,10 @@
       "import": "./dist/load.mjs",
       "require": "./dist/load.cjs"
     },
+    "./local": {
+      "import": "./dist/local.mjs",
+      "require": "./dist/local.cjs"
+    },
     "./regex": {
       "import": "./dist/regex.mjs",
       "require": "./dist/regex.cjs"
@@ -60,7 +64,6 @@
     "@stryke/type-checks": "workspace:*",
     "@stryke/types": "workspace:*",
     "@stryke/url": "workspace:*",
-    "defu": "catalog:",
     "esbuild": "catalog:",
     "jiti": "catalog:",
     "smol-toml": "catalog:",

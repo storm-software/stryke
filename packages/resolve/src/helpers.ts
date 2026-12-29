@@ -16,10 +16,16 @@
 
  ------------------------------------------------------------------- */
 
+import { extractFileReference } from "@stryke/convert/extract-file-reference";
+import { findFileExtensionSafe } from "@stryke/path/find";
 import { isSetString } from "@stryke/type-checks/is-set-string";
 import type { FileReferenceInput } from "@stryke/types/configuration";
 import { isValidURL } from "@stryke/url/helpers";
-import { isFileReference } from "./type-checks";
+import {
+  isFileReference,
+  isGitHubReference,
+  isGitLabReference
+} from "./type-checks";
 import type { GitHubReference, GitLabReference } from "./types";
 
 /**
@@ -39,24 +45,25 @@ export function extractFilePath(input: FileReferenceInput): string {
     );
   }
 
-  if (isFileReference(input)) {
-    return input.file;
-  }
+  return extractFileReference(input)!.file;
+}
 
-  let file!: string;
-  const separatorIndex = Math.max(
-    input.lastIndexOf(":"),
-    input.lastIndexOf("#"),
-    input.lastIndexOf(";")
+/**
+ * Finds the extension of the file that a path, URL, or repository reference points to.
+ *
+ * @param file - The file path, URL, or repository reference.
+ * @returns The file extension without a leading dot, or an empty string if there is none.
+ */
+export function findReferenceExtension(file: string): string {
+  return findFileExtensionSafe(
+    isGitHubReference(file)
+      ? extractGitHubReference(file).filePath!
+      : isGitLabReference(file)
+        ? extractGitLabReference(file).filePath!
+        : isValidURL(file)
+          ? new URL(file).pathname
+          : file
   );
-
-  if (separatorIndex >= 0) {
-    file = input.slice(0, separatorIndex);
-  } else {
-    file = input;
-  }
-
-  return file;
 }
 
 export interface ExtractedRepositoryReference {

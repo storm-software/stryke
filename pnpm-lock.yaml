@@ -1163,9 +1163,6 @@ importers:
       '@stryke/url':
         specifier: workspace:*
         version: link:../url
-      defu:
-        specifier: 'catalog:'
-        version: 6.1.7
       esbuild:
         specifier: 'catalog:'
         version: 0.28.2

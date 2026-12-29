@@ -16,19 +16,23 @@
 
  ------------------------------------------------------------------- */
 
-import { resolve as resolveFilePath } from "@stryke/fs/resolve";
 import { omit } from "@stryke/helpers/omit";
-import { findFileExtensionSafe } from "@stryke/path/find";
 import { isRelativePath } from "@stryke/path/is-type";
 import { joinPaths } from "@stryke/path/join-paths";
 import { replacePath } from "@stryke/path/replace";
 import { isURL } from "@stryke/type-checks/is-url";
 import { isURLString, isValidURL } from "@stryke/url/helpers";
-import defu from "defu";
 import type { Loader, OutputFile, Plugin } from "esbuild";
 import { build } from "esbuild";
+import { isBuiltin } from "node:module";
+import { dirname, isAbsolute } from "node:path";
 import { JS_EXTENSIONS, JSON_EXTENSIONS, TS_EXTENSIONS } from "./constants";
-import { extractGitHubReference, extractGitLabReference } from "./helpers";
+import {
+  extractGitHubReference,
+  extractGitLabReference,
+  findReferenceExtension
+} from "./helpers";
+import { resolveLocalFile } from "./local";
 import { resolve } from "./resolve";
 import { isGitHubReference, isGitLabReference } from "./type-checks";
 import type {
@@ -82,31 +86,41 @@ function rewriteTypeOnlyImports(source: string) {
     .replace(/\bexport\s+type\s+\{/g, "export {");
 }
 
+function isLocalInput(input: ResolveReference): input is string {
+  return (
+    !isURL(input) &&
+    !isURLString(input) &&
+    !isGitHubReference(input) &&
+    !isGitLabReference(input)
+  );
+}
+
 export function plugin(
   options: BundleOptions & { originalInput: ResolveReference }
 ): Plugin {
-  const isLocalFile =
-    !isURL(options.originalInput) &&
-    !isURLString(options.originalInput) &&
-    !isGitHubReference(options.originalInput) &&
-    !isGitLabReference(options.originalInput);
+  const isLocalFile = isLocalInput(options.originalInput);
 
   return {
     name: "stryke",
     setup(build) {
       build.onResolve({ filter: /.*/ }, async args => {
         let path = args.path;
+        if (isBuiltin(path)) {
+          return { path, external: true };
+        }
+
         if (isLocalFile) {
-          path = await resolveFilePath(
-            path,
-            defu(options.fs ?? {}, {
-              paths: [options.cwd, args.resolveDir, args.importer].filter(
-                Boolean
-              ) as string[],
-              extensions: options.resolveExtensions,
-              conditions: options.conditions
-            })
-          );
+          path = await resolveLocalFile(path, {
+            // Imports are relative to the file that contains them, so its directory comes first.
+            paths: [
+              isAbsolute(args.importer) ? dirname(args.importer) : undefined,
+              args.resolveDir,
+              options.cwd
+            ].filter(Boolean) as string[],
+            extensions: options.resolveExtensions,
+            conditions: options.conditions,
+            fs: options.fs
+          });
         } else if (isRelativePath(path)) {
           if (
             isURL(options.originalInput) ||
@@ -158,7 +172,7 @@ export function plugin(
 
           return {
             contents: rewriteTypeOnlyImports(contents),
-            loader: toLoader(findFileExtensionSafe(args.path))
+            loader: toLoader(findReferenceExtension(args.path))
           };
         }
       );
@@ -183,7 +197,9 @@ export async function bundle(
     );
   }
 
-  const fileExtension = findFileExtensionSafe(options.originalInput.toString());
+  const fileExtension = findReferenceExtension(
+    options.originalInput.toString()
+  );
   const loader = toLoader(fileExtension);
 
   const result = await build({
@@ -202,7 +218,10 @@ export async function bundle(
     logLevel: "silent",
     stdin: {
       contents: rewriteTypeOnlyImports(contents),
-      resolveDir: options.cwd,
+      resolveDir:
+        isLocalInput(options.originalInput) && isAbsolute(options.originalInput)
+          ? dirname(options.originalInput)
+          : options.cwd,
       sourcefile: options.cwd
         ? replacePath(options.cwd, options.originalInput.toString())
         : options.originalInput.toString(),

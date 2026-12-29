@@ -23,6 +23,14 @@ import type {
   FileReferenceInput
 } from "@stryke/types/configuration";
 
+const URL_REGEX = /^[a-z][a-z\d+.-]*:\/\//i;
+
+// A URL can contain ":" and ";", so only a fragment can name the export.
+const URL_EXPORT_REGEX = /^([^#]+)#(.*)$/;
+
+// An export name can not contain a path separator, which keeps drive letters and references such as "github:owner/repo/file.ts" intact.
+const EXPORT_REGEX = /^(.+?)[:#;]([^:#;/\\]*)$/;
+
 /**
  * Parse a file reference input into a {@link FileReference} object
  *
@@ -31,6 +39,7 @@ import type {
  * extractFileReference("./src/types/env.ts#EnvConfiguration"); // Returns: { file: "./src/types/env.ts", export: "EnvConfiguration" }
  * extractFileReference({ file: "./src/types/env.ts", export: "EnvConfiguration" }); // Returns: { file: "./src/types/env.ts", export: "EnvConfiguration" }
  * extractFileReference("./src/types/env.ts"); // Returns: { file: "./src/types/env.ts" }
+ * extractFileReference("https://example.com/env.ts#EnvConfiguration"); // Returns: { file: "https://example.com/env.ts", export: "EnvConfiguration" }
  * extractFileReference({ file: "./src/types/env.ts" }); // Returns: { file: "./src/types/env.ts" }
  * extractFileReference(123); // Returns: undefined
  * extractFileReference({}); // Returns: undefined
@@ -44,14 +53,14 @@ export function extractFileReference(
   input: FileReferenceInput
 ): FileReference | undefined {
   if (isSetString(input)) {
-    if (input.includes(":") || input.includes("#") || input.includes(";")) {
-      const params = input.split(/[:#;]/);
-      if (params.length > 1 && params[0]) {
-        return {
-          file: params[0],
-          export: params[1]
-        };
-      }
+    const match = (
+      URL_REGEX.test(input) ? URL_EXPORT_REGEX : EXPORT_REGEX
+    ).exec(input);
+    if (match) {
+      return {
+        file: match[1]!,
+        export: match[2]!
+      };
     }
 
     return {

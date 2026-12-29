@@ -34,12 +34,12 @@ describe("resolveURL", () => {
     ).resolves.toBe("url-result");
   });
 
-  it("rejects URL objects that do not satisfy the internal URL type check", async () => {
+  it("fetches content from a URL object", async () => {
     const fetch = async () => createResponse("url-object-result");
 
     await expect(
       resolveURL(new URL("https://example.com/file.ts"), { fetch })
-    ).rejects.toThrow("is not a valid string or URL");
+    ).resolves.toBe("url-object-result");
   });
 
   it("throws when URL string is invalid", async () => {

@@ -17,7 +17,6 @@
  ------------------------------------------------------------------- */
 
 import { findFileExtensionSafe } from "@stryke/path/find";
-import { isValidPath } from "@stryke/path/is-valid-path";
 import { isSetString, isString, isURL } from "@stryke/type-checks";
 import type {
   FileReference,
@@ -26,6 +25,7 @@ import type {
 import { isValidURL } from "@stryke/url/helpers";
 import { VALID_OBJECT_SOURCE_EXTENSIONS } from "./constants";
 import { extractFilePath } from "./helpers";
+import { isLocalPath } from "./local";
 import { GITHUB_REFERENCE_REGEX, GITLAB_REFERENCE_REGEX } from "./regex";
 import type {
   GitHubReference,
@@ -105,7 +105,7 @@ export function isFileReferenceString(input: any): input is string {
 
   return (
     isValidURL(file) ||
-    isValidPath(file) ||
+    isLocalPath(file) ||
     isGitHubReference(file) ||
     isGitLabReference(file)
   );
@@ -135,7 +135,7 @@ export function isFileReferenceInput(input: any): input is FileReferenceInput {
  */
 export function isResolveReference(input: any): input is ResolveReference {
   return (
-    (isSetString(input) && isValidPath(input)) ||
+    (isSetString(input) && isLocalPath(input)) ||
     isURLReference(input) ||
     isURL(input)
   );
@@ -145,11 +145,11 @@ export function isResolveReference(input: any): input is ResolveReference {
  * Checks if the provided entry is a valid {@link LoadReference}.
  *
  * @remarks
- * A {@link LoadReference} can be either a {@link ResolveReference} or a {@link FileReference}.
+ * A {@link LoadReference} can be either a {@link ResolveReference}, a {@link FileReference}, or a file reference string.
  *
  * @param input - The input to check.
  * @returns `true` if the input is a valid {@link LoadReference}, otherwise `false`.
  */
 export function isLoadReference(input: any): input is LoadReference {
-  return isResolveReference(input) || isFileReference(input);
+  return isResolveReference(input) || isFileReferenceInput(input);
 }

@@ -26,6 +26,11 @@ import { isSetString } from "./is-set-string";
  * @returns An indicator specifying if the value provided is of type `URL`
  */
 export const isURL = (value: unknown): value is URL => {
+  if (value instanceof URL) {
+    return true;
+  }
+
+  // URL-like objects, for example from another realm
   return (
     isSetObject(value) &&
     isSetString((value as URL).hash) &&

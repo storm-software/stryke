@@ -48,6 +48,15 @@ export const DEFAULT_EXTENSIONS = [
   "node"
 ];
 
+/**
+ * Adds the leading dot that `mlly` expects to each extension.
+ */
+function toDotExtensions(extensions: string[] = DEFAULT_EXTENSIONS): string[] {
+  return extensions.map(extension =>
+    extension.startsWith(".") ? extension : `.${extension}`
+  );
+}
+
 export interface ResolveOptions {
   /**
    * Paths to resolve the package from
@@ -246,7 +255,7 @@ export async function resolve(
   try {
     result = await resolvePath(path, {
       url: paths,
-      extensions: options.extensions ?? DEFAULT_EXTENSIONS,
+      extensions: toDotExtensions(options.extensions),
       conditions: options.conditions,
       fs: options.fs
         ? {
@@ -312,7 +321,7 @@ export function resolveSync(path: string, options: ResolveOptions = {}) {
   try {
     result = resolvePathSync(path, {
       url: paths,
-      extensions: options.extensions ?? DEFAULT_EXTENSIONS,
+      extensions: toDotExtensions(options.extensions),
       conditions: options.conditions,
       fs: options.fs
         ? {

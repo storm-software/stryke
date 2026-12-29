@@ -7,3 +7,20 @@ describe("is-url.ts exports", () => {
     expect(typeof moduleExports).toBe("object");
   });
 });
+
+describe("isURL", () => {
+  it.each([
+    "https://example.com/config.json",
+    "https://example.com/config.ts#default",
+    "file:///tmp/config.json"
+  ])("accepts the URL object %s", url => {
+    expect(moduleExports.isURL(new URL(url))).toBe(true);
+  });
+
+  it.each(["https://example.com", {}, { href: "https://example.com" }, null])(
+    "rejects %j",
+    value => {
+      expect(moduleExports.isURL(value)).toBe(false);
+    }
+  );
+});

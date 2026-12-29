@@ -16,20 +16,21 @@
 
  ------------------------------------------------------------------- */
 
-import { resolve as resolveFile } from "@stryke/fs/resolve";
 import { omit } from "@stryke/helpers/omit";
 import { fetchRequest } from "@stryke/http/fetch";
-import { findFileExtensionSafe } from "@stryke/path/find";
-import { isValidPath } from "@stryke/path/is-valid-path";
 import { isSetString } from "@stryke/type-checks/is-set-string";
 import { isURL } from "@stryke/type-checks/is-url";
 import { isURLString, isValidURL } from "@stryke/url/helpers";
-import { defu } from "defu";
 import { readFile } from "node:fs/promises";
-import { parseFilename } from "ufo";
+import { fileURLToPath } from "node:url";
 import { bundle } from "./bundle";
 import { BUNDLE_EXTENSIONS } from "./constants";
-import { extractGitHubReference, extractGitLabReference } from "./helpers";
+import {
+  extractGitHubReference,
+  extractGitLabReference,
+  findReferenceExtension
+} from "./helpers";
+import { isLocalPath, resolveLocalFile } from "./local";
 import {
   isFileReference,
   isGitHubReference,
@@ -166,28 +167,31 @@ export async function resolveFilePath(
   reference: string,
   options: FilePathResolveOptions = {}
 ): Promise<string> {
-  if (!isValidPath(reference)) {
+  return readLocalFile(await findLocalFile(reference, options), options);
+}
+
+async function findLocalFile(
+  reference: string,
+  options: FilePathResolveOptions
+): Promise<string> {
+  if (!isLocalPath(reference)) {
     throw new Error(
       `The provided input "${String(reference)}" is not a valid file path. Please provide a valid file path to resolve.`
     );
   }
 
-  const path = await resolveFile(
-    reference,
-    defu(
-      options.cwd
-        ? {
-            paths: [options.cwd]
-          }
-        : {},
-      {
-        extensions: options.resolveExtensions,
-        conditions: options.conditions
-      },
-      options
-    )
-  );
+  return resolveLocalFile(reference, {
+    paths: [options.cwd ?? process.cwd()],
+    extensions: options.resolveExtensions,
+    conditions: options.conditions,
+    fs: options.fs
+  });
+}
 
+async function readLocalFile(
+  path: string,
+  options: FilePathResolveOptions
+): Promise<string> {
   return options.fs?.promises?.readFile
     ? options.fs.promises.readFile(path, "utf8")
     : readFile(path, "utf8");
@@ -213,35 +217,33 @@ export async function resolve(
   reference: ResolveReference,
   options: InferResolveOptions<typeof reference> = {}
 ): Promise<string> {
-  let file!: string | URL;
+  let file!: string;
   if (isFileReference(reference)) {
     file = reference.file;
   } else if (isSetString(reference) || isURL(reference)) {
-    file = reference;
+    file = reference.toString();
   } else {
     throw new Error(
       `The provided input "${String(reference)}" is not a valid string, URL, or FileReference. Please provide a valid input to resolve.`
     );
   }
 
-  let content!: string;
-  if (
-    (isSetString(file) &&
-      (isValidURL(file) || isURLString(file)) &&
-      !file.startsWith("file://")) ||
-    isURL(file)
-  ) {
-    if (isSetString(file) && !isURLString(file)) {
-      file = new URL(file);
-    }
+  if (file.startsWith("file:")) {
+    file = fileURLToPath(file);
+  }
 
-    content = await resolveURL(file, options);
+  let content!: string;
+  let originalInput: ResolveReference = file;
+  if (isValidURL(file) || isURLString(file)) {
+    originalInput = new URL(file);
+    content = await resolveURL(originalInput, options);
   } else if (isGitHubReference(file)) {
     content = await resolveGitHub(file, options);
   } else if (isGitLabReference(file)) {
     content = await resolveGitLab(file, options);
-  } else if (isValidPath(file)) {
-    content = await resolveFilePath(file, options);
+  } else if (isLocalPath(file)) {
+    originalInput = await findLocalFile(file, options);
+    content = await readLocalFile(originalInput, options);
   } else {
     throw new Error(
       `The provided input "${String(reference)}" could not be resolved. Please provide a valid input to resolve.`
@@ -250,19 +252,13 @@ export async function resolve(
 
   if (
     !options.skipBundle &&
-    ((options.extension && BUNDLE_EXTENSIONS.includes(options.extension)) ||
-      (isURL(file) &&
-        parseFilename(reference.toString()) &&
-        BUNDLE_EXTENSIONS.includes(
-          parseFilename(reference.toString())!.replace(/\.[^/.]+$/, "")
-        )) ||
-      (isSetString(file) &&
-        findFileExtensionSafe(file) &&
-        BUNDLE_EXTENSIONS.includes(findFileExtensionSafe(file))))
+    BUNDLE_EXTENSIONS.includes(
+      options.extension ?? findReferenceExtension(file)
+    )
   ) {
     return bundle(content, {
       ...omit(options, ["extension", "skipBundle"]),
-      originalInput: reference
+      originalInput
     }).then(result => result.text);
   }
 

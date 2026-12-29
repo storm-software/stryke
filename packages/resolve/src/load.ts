@@ -18,18 +18,19 @@
 
 import { extractFileReference } from "@stryke/convert/extract-file-reference";
 import { omit } from "@stryke/helpers/omit";
-import {
-  findFileDotExtensionSafe,
-  findFileExtensionSafe,
-  findFileName
-} from "@stryke/path/find";
+import { findFileDotExtensionSafe, findFileName } from "@stryke/path/find";
+import { isValidPackagePath } from "@stryke/path/is-valid-path";
 import { joinPaths } from "@stryke/path/join";
 import { isURL } from "@stryke/type-checks/is-url";
+import type { FileReference } from "@stryke/types/configuration";
 import { isValidURL } from "@stryke/url/helpers";
 import { createJiti } from "jiti";
+import { fileURLToPath } from "node:url";
 import { parse as parseToml } from "smol-toml";
 import { parseFilename } from "ufo";
 import { parse as parseYaml } from "yaml";
+import { findReferenceExtension } from "./helpers";
+import { isLocalPath, resolveLocalFile } from "./local";
 import { resolve } from "./resolve";
 import { isURLReference } from "./type-checks";
 import type { InferLoadOptions, LoadReference } from "./types";
@@ -62,9 +63,33 @@ export async function load<TResult>(
     );
   }
 
+  const cwd = options.cwd ?? process.cwd();
+  const jiti = createJiti(cwd);
+
+  if (fileReference.file.startsWith("file:")) {
+    fileReference.file = fileURLToPath(fileReference.file);
+  }
+
+  if (isValidPackagePath(fileReference.file)) {
+    // Packages are already built, so they are imported instead of being bundled.
+    return getExport<TResult>(
+      await jiti.import<Record<string, unknown>>(fileReference.file),
+      fileReference
+    );
+  }
+
+  if (!isURLReference(fileReference.file) && isLocalPath(fileReference.file)) {
+    fileReference.file = await resolveLocalFile(fileReference.file, {
+      paths: [cwd],
+      extensions: options.resolveExtensions,
+      conditions: options.conditions,
+      fs: options.fs
+    });
+  }
+
   const content = await resolve(fileReference.file, omit(options, ["debug"]));
 
-  const extension = findFileExtensionSafe(fileReference.file);
+  const extension = findReferenceExtension(fileReference.file);
   if (extension.startsWith("json")) {
     // Parse JSON files directly without bundling, as they are already in a compatible format.
     return JSON.parse(content) as TResult;
@@ -76,11 +101,11 @@ export async function load<TResult>(
     return parseToml(content) as TResult;
   }
 
-  let resolved: any;
+  let resolved: Record<string, unknown>;
   try {
     const filename = isURLReference(fileReference.file)
       ? joinPaths(
-          options?.cwd ?? process.cwd(),
+          cwd,
           (isValidURL(fileReference.file)
             ? parseFilename(fileReference.file)
             : findFileName(
@@ -93,11 +118,10 @@ export async function load<TResult>(
         )
       : fileReference.file;
 
-    const jiti = createJiti(options?.cwd ?? process.cwd());
-    resolved = await jiti.evalModule(content, {
+    resolved = (await jiti.evalModule(content, {
       filename,
       ext: findFileDotExtensionSafe(filename)
-    });
+    })) as Record<string, unknown>;
   } catch (error) {
     throw new Error(
       `Failed to evaluate the bundled module for "${
@@ -114,6 +138,13 @@ export async function load<TResult>(
     );
   }
 
+  return getExport<TResult>(resolved, fileReference);
+}
+
+function getExport<TResult>(
+  resolved: Record<string, unknown>,
+  fileReference: FileReference
+): TResult {
   const result =
     resolved[fileReference.export ?? "default"] ??
     resolved[`__Ω${fileReference.export ?? "default"}`];
@@ -135,7 +166,7 @@ export async function load<TResult>(
     );
   }
 
-  return result;
+  return result as TResult;
 }
 
 /**
