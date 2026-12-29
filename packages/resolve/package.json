@@ -65,6 +65,7 @@
     "jiti": "catalog:",
     "smol-toml": "catalog:",
     "typescript": "^6.0.3",
+    "ufo": "catalog:",
     "yaml": "catalog:"
   },
   "devDependencies": {

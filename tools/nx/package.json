@@ -41,6 +41,7 @@
     "@storm-software/tsconfig": "catalog:",
     "@types/node": "catalog:",
     "eslint-flat-config-utils": "catalog:",
+    "jsonc-eslint-parser": "catalog:",
     "tslib": "catalog:",
     "typescript": "^6.0.3"
   }

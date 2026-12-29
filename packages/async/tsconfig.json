@@ -1,6 +1,8 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
+    "incremental": true,
+    "composite": true,
     "lib": [
       "ESNext"
     ],
@@ -8,10 +10,13 @@
       "node"
     ],
     "outDir": "../../dist/out-tsc",
-    "ignoreDeprecations": "6.0",
-    "composite": true,
-    "incremental": true
+    "ignoreDeprecations": "6.0"
   },
+  "references": [
+    {
+      "path": "../../tools/config"
+    }
+  ],
   "include": [
     "src/**/*.ts"
   ],
@@ -19,10 +24,5 @@
     "vitest.config.ts",
     "src/**/*.spec.ts",
     "src/**/*.test.ts"
-  ],
-  "references": [
-    {
-      "path": "../../tools/config"
-    }
   ]
 }

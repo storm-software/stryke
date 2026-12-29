@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/tsconfig",
   "extends": "./tsconfig.base.json",
-  "files": [],
+  "compilerOptions": { "types": ["node"] },
   "references": [
     { "path": "./packages/async" },
     { "path": "./packages/capnp" },
@@ -32,5 +32,6 @@
     { "path": "./tools/config" },
     { "path": "./tools/nx" },
     { "path": "./tools/scripts" }
-  ]
+  ],
+  "files": []
 }

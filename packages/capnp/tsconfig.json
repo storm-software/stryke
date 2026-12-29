@@ -1,6 +1,8 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
+    "incremental": true,
+    "composite": true,
     "rootDir": "../..",
     "types": [
       "node",
@@ -20,21 +22,8 @@
     "verbatimModuleSyntax": false,
     "skipDefaultLibCheck": false,
     "skipLibCheck": false,
-    "ignoreDeprecations": "6.0",
-    "composite": true,
-    "incremental": true
+    "ignoreDeprecations": "6.0"
   },
-  "include": [
-    "src/**/*.ts",
-    "bin/**/*.ts",
-    "types/**/*"
-  ],
-  "exclude": [
-    "vitest.config.ts",
-    "src/**/*.spec.ts",
-    "src/**/*.test.ts"
-  ],
-  "composite": true,
   "references": [
     {
       "path": "../../tools/config"
@@ -51,5 +40,16 @@
     {
       "path": "../types"
     }
-  ]
+  ],
+  "include": [
+    "src/**/*.ts",
+    "bin/**/*.ts",
+    "types/**/*"
+  ],
+  "exclude": [
+    "vitest.config.ts",
+    "src/**/*.spec.ts",
+    "src/**/*.test.ts"
+  ],
+  "composite": true
 }

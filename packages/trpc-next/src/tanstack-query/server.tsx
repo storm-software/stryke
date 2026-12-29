@@ -23,7 +23,8 @@ import type { AnyTRPCRouter, inferRouterContext } from "@trpc/server";
 import type { TRPCQueryOptions } from "@trpc/tanstack-react-query";
 import { createTRPCOptionsProxy } from "@trpc/tanstack-react-query";
 import defu from "defu";
-import React, { cache } from "react";
+import type React from "react";
+import { cache } from "react";
 import "server-only";
 import { createQueryClient } from "../shared";
 

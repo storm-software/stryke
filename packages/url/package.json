@@ -47,7 +47,8 @@
     "@stryke/fs": "workspace:*",
     "@stryke/json": "workspace:*",
     "@stryke/path": "workspace:*",
-    "@stryke/type-checks": "workspace:*"
+    "@stryke/type-checks": "workspace:*",
+    "ufo": "catalog:"
   },
   "devDependencies": {
     "@types/node": "catalog:",

@@ -19,16 +19,14 @@
 
 import {
   brandIcon,
+  exitWithError,
+  exitWithSuccess,
+  findWorkspaceRootSafe,
+  handleProcess,
   writeFatal,
   writeInfo,
   writeSuccess,
   writeWarning
-} from "@storm-software/config-tools";
-import {
-  exitWithError,
-  exitWithSuccess,
-  findWorkspaceRootSafe,
-  handleProcess
 } from "@storm-software/config-tools";
 import { existsSync } from "@stryke/fs/exists";
 import { findFilePath } from "@stryke/path/file-path-fns";

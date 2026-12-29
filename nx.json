@@ -28,5 +28,21 @@
     },
     "./dist/plugins/package-build.js"
   ],
-  "analytics": false
+  "analytics": false,
+  "affected": {
+    "legacy": true
+  },
+  "targetDefaults": {
+    "lint-ls": {
+      "inputs": [
+        "linting",
+        "typescript",
+        "^production",
+        "{workspaceRoot}/tools/config/ls-lint.yml"
+      ],
+      "options": {
+        "command": "pnpm exec ls-lint --config=tools/config/ls-lint.yml --workdir={projectRoot}"
+      }
+    }
+  }
 }

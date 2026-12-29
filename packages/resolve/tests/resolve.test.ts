@@ -128,23 +128,29 @@ describe("resolveFilePath", () => {
 
 describe("resolve", () => {
   it("resolves URL input", async () => {
-    const fetch = async () => createResponse("resolved-url");
+    const fetch = async () =>
+      createResponse('export const value = "resolved-url";');
 
     await expect(
-      resolve("https://example.com/file.ts", { fetch })
-    ).resolves.toBe("resolved-url");
+      resolve("https://example.com/file.ts", {
+        fetch,
+        headers: { authorization: "token" }
+      })
+    ).resolves.toContain("resolved-url");
   });
 
   it("resolves FileReference input", async () => {
-    const fetch = async () => createResponse("resolved-ref");
+    const fetch = async () =>
+      createResponse('export const value = "resolved-ref";');
 
     await expect(
       resolve({ file: "https://example.com/file.ts" } as any, { fetch })
-    ).resolves.toBe("resolved-ref");
+    ).resolves.toContain("resolved-ref");
   });
 
   it("resolves GitHub reference input", async () => {
-    const fetch = async () => createResponse("resolved-github");
+    const fetch = async () =>
+      createResponse('export const value = "resolved-github";');
 
     await expect(
       resolve(
@@ -153,11 +159,12 @@ describe("resolve", () => {
           fetch
         }
       )
-    ).resolves.toBe("resolved-github");
+    ).resolves.toContain("resolved-github");
   });
 
   it("resolves GitLab reference input", async () => {
-    const fetch = async () => createResponse("resolved-gitlab");
+    const fetch = async () =>
+      createResponse('export const value = "resolved-gitlab";');
 
     await expect(
       resolve(
@@ -166,7 +173,7 @@ describe("resolve", () => {
           fetch
         }
       )
-    ).resolves.toBe("resolved-gitlab");
+    ).resolves.toContain("resolved-gitlab");
   });
 
   it("resolves a file path", async () => {
@@ -193,11 +200,12 @@ describe("resolve", () => {
 
 describe("resolveSafe", () => {
   it("returns resolved content when resolution succeeds", async () => {
-    const fetch = async () => createResponse("safe-success");
+    const fetch = async () =>
+      createResponse('export const value = "safe-success";');
 
     await expect(
       resolveSafe("https://example.com/file.ts", { fetch })
-    ).resolves.toBe("safe-success");
+    ).resolves.toContain("safe-success");
   });
 
   it("returns undefined when resolution fails", async () => {

@@ -1,23 +1,12 @@
 {
   "mcpServers": {
-    "devenv": {
-      "args": [
-        "mcp"
-      ],
-      "command": "devenv",
-      "env": {
-        "DEVENV_ROOT": "/home/development/repos/stryke"
-      },
-      "type": "stdio"
-    },
     "graphify": {
       "args": [
+        "tool",
         "run",
-        "--with",
-        "graphifyy",
-        "python",
-        "-m",
-        "graphify.serve",
+        "--from",
+        "graphifyy[mcp]",
+        "graphify-mcp",
         "/home/development/repos/stryke/graphify-out/graph.json"
       ],
       "command": "uv",

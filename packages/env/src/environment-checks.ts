@@ -35,9 +35,7 @@ const readEnv = (read: () => string | undefined) => {
 };
 
 /** Detect if `DEBUG` environment variable is set */
-export const isDebug = Boolean(
-  readEnv(() => process.env.DEBUG)
-);
+export const isDebug = Boolean(readEnv(() => process.env.DEBUG));
 
 /** Detect the `NODE_ENV` environment variable */
 const mode =
@@ -188,8 +186,7 @@ export function isHyperlinkSupported(
   const forceHyperlink = readEnv(() => process.env.FORCE_HYPERLINK);
   if (forceHyperlink) {
     return !(
-      forceHyperlink.length > 0 &&
-      Number.parseInt(forceHyperlink, 10) === 0
+      forceHyperlink.length > 0 && Number.parseInt(forceHyperlink, 10) === 0
     );
   }
 
@@ -239,6 +236,9 @@ export function isHyperlinkSupported(
       case "ghostty": {
         return true;
       }
+      case undefined:
+      default:
+        break;
     }
   }
 

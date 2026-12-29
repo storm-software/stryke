@@ -1,24 +1,14 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
+    "incremental": true,
+    "composite": true,
     "types": [
       "node"
     ],
     "outDir": "../../dist/out-tsc",
-    "ignoreDeprecations": "6.0",
-    "composite": true,
-    "incremental": true
+    "ignoreDeprecations": "6.0"
   },
-  "include": [
-    "src/**/*.ts",
-    "env.d.ts"
-  ],
-  "exclude": [
-    "vitest.config.ts",
-    "src/**/*.spec.ts",
-    "src/**/*.test.ts"
-  ],
-  "composite": true,
   "references": [
     {
       "path": "../convert"
@@ -35,5 +25,15 @@
     {
       "path": "../types"
     }
-  ]
+  ],
+  "include": [
+    "src/**/*.ts",
+    "env.d.ts"
+  ],
+  "exclude": [
+    "vitest.config.ts",
+    "src/**/*.spec.ts",
+    "src/**/*.test.ts"
+  ],
+  "composite": true
 }

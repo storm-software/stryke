@@ -1,6 +1,8 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
+    "incremental": true,
+    "composite": true,
     "lib": [
       "ESNext"
     ],
@@ -9,10 +11,16 @@
       "undici-types"
     ],
     "outDir": "../../dist/out-tsc",
-    "ignoreDeprecations": "6.0",
-    "composite": true,
-    "incremental": true
+    "ignoreDeprecations": "6.0"
   },
+  "references": [
+    {
+      "path": "../type-checks"
+    },
+    {
+      "path": "../url"
+    }
+  ],
   "include": [
     "src/**/*.ts"
   ],
@@ -21,13 +29,5 @@
     "src/**/*.spec.ts",
     "src/**/*.test.ts"
   ],
-  "composite": true,
-  "references": [
-    {
-      "path": "../type-checks"
-    },
-    {
-      "path": "../url"
-    }
-  ]
+  "composite": true
 }

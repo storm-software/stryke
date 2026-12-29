@@ -31,7 +31,11 @@ import { JS_EXTENSIONS, JSON_EXTENSIONS, TS_EXTENSIONS } from "./constants";
 import { extractGitHubReference, extractGitLabReference } from "./helpers";
 import { resolve } from "./resolve";
 import { isGitHubReference, isGitLabReference } from "./type-checks";
-import type { BundleOptions, ResolveReference } from "./types";
+import type {
+  BundleOptions,
+  ResolveReference,
+  URLResolveOptions
+} from "./types";
 
 /**
  * Maps a file extension to an esbuild {@link Loader}.
@@ -185,7 +189,14 @@ export async function bundle(
   const result = await build({
     platform: "node",
     format: "esm",
-    ...omit(options, ["cwd", "fs", "originalInput", "plugins"]),
+    ...omit(options as typeof options & URLResolveOptions, [
+      "cwd",
+      "fetch",
+      "fs",
+      "headers",
+      "originalInput",
+      "plugins"
+    ]),
     logLevel: "silent",
     stdin: {
       contents: rewriteTypeOnlyImports(contents),

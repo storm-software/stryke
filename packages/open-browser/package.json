@@ -26,6 +26,7 @@
   "files": ["openChrome.applescript"],
   "dependencies": {
     "cross-spawn": "catalog:",
+    "open": "catalog:",
     "picocolors": "catalog:"
   },
   "devDependencies": {

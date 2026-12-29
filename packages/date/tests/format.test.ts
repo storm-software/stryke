@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 
 import {
   formatDate,
-  formatDDMMYYYYCompact,
-  formatMMDDYYYYCompact,
-  formatYYYYMMDDCompact,
+  formatDDMMYYYY,
+  formatMMDDYYYY,
+  formatYYYYMMDD,
   formatYYYYMMDDHHmmss,
   formatYYYYMMDDTHHMMSS
 } from "../src/format.ts";
@@ -13,9 +13,9 @@ describe("format date helpers", () => {
   const date = new Date(2024, 0, 15, 13, 45, 30);
 
   it("formats compact date strings", () => {
-    expect(formatYYYYMMDDCompact(date)).toBe("20240115");
-    expect(formatMMDDYYYYCompact(date)).toBe("01152024");
-    expect(formatDDMMYYYYCompact(date)).toBe("15012024");
+    expect(formatYYYYMMDD(date, { separator: "" })).toBe("20240115");
+    expect(formatMMDDYYYY(date, { separator: "" })).toBe("01152024");
+    expect(formatDDMMYYYY(date, { separator: "" })).toBe("15012024");
   });
 
   it("formats date time strings", () => {

@@ -7,9 +7,12 @@
       "executor": "@nx/js:verdaccio",
       "options": {
         "port": 4873,
-        "config": "tools/config/src/verdaccio.yml",
+        "config": "tools/config/verdaccio.yml",
         "storage": "dist/local-registry/storage"
       }
+    },
+    "lint-ls": {
+      "executor": "nx:noop"
     }
   }
 }

@@ -1,6 +1,8 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
+    "incremental": true,
+    "composite": true,
     "lib": [
       "esnext",
       "dom"
@@ -9,9 +11,7 @@
       "node"
     ],
     "outDir": "dist",
-    "ignoreDeprecations": "6.0",
-    "composite": true,
-    "incremental": true
+    "ignoreDeprecations": "6.0"
   },
   "include": [
     "src/**/*.ts",

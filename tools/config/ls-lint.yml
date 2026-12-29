@@ -1,0 +1,17 @@
+# Run once per project with --workdir={projectRoot} (see "lint-ls" in nx.json)
+ls:
+  src:
+    .ts: kebab-case
+    .js: kebab-case
+    .d.ts: kebab-case
+  src/**:
+    .ts: kebab-case
+    .js: kebab-case
+    .d.ts: kebab-case
+
+ignore:
+  - node_modules
+  - dist
+  # published export paths of prisma-trpc-generator; renaming them is a breaking change
+  - src/zod/modelArgs-helpers.ts
+  - src/zod/whereUniqueInput-helpers.ts

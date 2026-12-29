@@ -190,8 +190,9 @@ export function deepClone<T>(obj: T): Resolved<T> {
   }
 
   if (isTypedArray(obj)) {
+    const TypedArray = Object.getPrototypeOf(obj).constructor;
     // eslint-disable-next-line ts/no-unsafe-call
-    const result = new (Object.getPrototypeOf(obj).constructor)(obj.length);
+    const result = new TypedArray(obj.length);
 
     for (const [i, element] of obj.entries()) {
       result[i] = deepClone(element);
