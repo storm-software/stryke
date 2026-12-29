@@ -191,11 +191,13 @@ export async function bundle(
     format: "esm",
     ...omit(options as typeof options & URLResolveOptions, [
       "cwd",
+      "extension",
       "fetch",
       "fs",
       "headers",
       "originalInput",
-      "plugins"
+      "plugins",
+      "skipBundle"
     ]),
     logLevel: "silent",
     stdin: {
